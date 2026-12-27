@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/Frikanalen/on-air-graphics/compare/v1.8.0...v1.8.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **schedule:** fetch tomorrow's programmes along with its airtime ([#51](https://github.com/Frikanalen/on-air-graphics/issues/51)) ([c48cb61](https://github.com/Frikanalen/on-air-graphics/commit/c48cb61495d8f28104d3f6410c090f1305a16b40))
+
 ## [1.8.0](https://github.com/Frikanalen/on-air-graphics/compare/v1.7.0...v1.8.0) (2026-11-20)
 
 
