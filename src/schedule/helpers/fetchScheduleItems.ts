@@ -16,6 +16,13 @@ import { Grant, ScheduleItem } from "../types"
 const PAGE_SIZE = 500
 
 /*
+ * Today and tomorrow: the later list reaches past midnight. Programmes and
+ * airtime are asked for over the same days, because airtime whose programmes
+ * were not fetched is listed as having none.
+ */
+const DAYS = 2
+
+/*
  * The API lets browsers keep the schedule for minutes, which suits the public
  * site. The graphics fetch it because playout events say it just changed, so
  * a cached copy is exactly the wrong answer: make the browser ask the server.
@@ -28,6 +35,7 @@ export const fetchSceduleItems = async () => {
     {
       params: {
         ordering: "starttime",
+        days: DAYS,
         limit: PAGE_SIZE,
       },
       headers: FRESH,
@@ -44,7 +52,7 @@ export const fetchSceduleItems = async () => {
 export const fetchGrants = async () => {
   try {
     const { data } = await api.get<Grant[]>("/grants/public", {
-      params: { days: 2 },
+      params: { days: DAYS },
       headers: FRESH,
       // The schedule waits for this answer, so it does not wait long.
       timeout: 5000,
